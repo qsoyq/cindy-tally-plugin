@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="row">
+        <strong id="state"></strong>
+        <button class="primary" id="scan" data-t="scanNow"></button>
+        <button id="baseline" data-t="acceptBaseline"></button>
+      </div>
+      <div class="kv">
+        <span data-t="lastPatrol"></span><span id="last"></span>
+        <span data-t="nextPatrol"></span><span id="next"></span>
+        <span data-t="baselineAt"></span><span id="baselineAt"></span>
+        <span data-t="model"></span><span id="model"></span>
+      </div>
+      <div class="hint" data-t="settingsHint"></div>
+    </div>
+    <div class="section">
+      <h3 data-t="hostsTitle"></h3>
+      <div class="matrix" id="hosts"></div>
+    </div>
+    <div class="section">
+      <h3 data-t="findingsTitle"></h3>
+      <div id="findings"></div>
+    </div>
+    <div class="section">
+      <h3 data-t="history"></h3>
+      <div id="history"></div>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+  <script src="/ui.js"></script>
+  <script src="/panel.js"></script>
+</body>
+</html>

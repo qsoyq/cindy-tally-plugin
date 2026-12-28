@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 3,
+  "minCindyVersion": "0.1.174",
+  "id": "tally",
+  "name": "合符 Tally",
+  "version": "0.1.0",
+  "githubRelease": "qsoyq/cindy-tally-plugin",
+  "author": "qsoyq",
+  "description": "定时零 Token 探活同账号多台电脑与 SSH 主机，对照基准核验订阅、供应商组与智能路由漂移，仅在发现异常时按需新建排查或同步任务。",
+  "whenToUse": "查看多台电脑和 SSH 主机的在线探活状态、核对跨机订阅或路由配置漂移、接受当前基线，或派发排查与多机配置同步任务。",
+  "icon": "icon.png",
+  "entry": "main.js",
+  "launch": "resident",
+  "deviceSync": true,
+  "agent": {
+    "hostTools": ["discovery", "settings", "usage", "ssh"],
+    "tasks": true
+  },
+  "settingsHtml": "settings.html",
+  "panel": {
+    "title": "合符",
+    "html": "panel.html",
+    "position": "tab"
+  },
+  "notify": true,
+  "confirm": true,
+  "badge": true,
+  "locales": {
+    "en": "locales/en.json",
+    "zh-CN": "locales/zh-CN.json"
+  },
+  "readme": {
+    "en": "README.md",
+    "zh-CN": "README.zh-CN.md"
+  },
+  "tools": [
+    {
+      "name": "tally_status",
+      "approval": "auto",
+      "description": "读取合符的多机状态：巡查主机、上次与下次探活时间、多机在线矩阵、SSH 探活结果、当前配置漂移项与基线时间。只读，不发起探活或修改配置。",
+      "parameters": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "tally_check",
+      "approval": "auto",
+      "description": "立即执行一次零 Token 的多机主机探活与配置对账（Cindy 在线设备、已选 SSH 主机、跨机订阅连接、供应商组与本机智能路由基线），返回最新差异报告；不创建修复任务，不改动任何配置。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "includeSsh": {
+            "type": "boolean",
+            "description": "可选：是否在本次只读核验中探活已配置的 SSH 主机，默认跟随设置。"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "tally_reconcile",
+      "description": "仅在用户明确要求时，针对当前发现的主机离线或配置漂移项预演或派发一次排查/同步任务（使用设置页所选模型，默认只读排查，开启自动修复后可同步配置）。传 dryRun: true 仅返回将要派发的异常清单与提示词，不创建任务。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "dryRun": {
+            "type": "boolean",
+            "description": "可选：为 true 时仅预演排查/同步范围，不创建任务。"
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["all", "hosts", "config"],
+            "description": "可选：筛选要处理的异常类别（all 全部、hosts 仅主机离线/SSH 不可达、config 仅配置漂移），默认 all。"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    {
+      "name": "tally_baseline",
+      "description": "仅在用户明确确认当前多机在线与配置状态为预期基线时，将最近一次快照（或立即采集的新快照）记录为新的基准，消除已确认的漂移差异。",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "refresh": {
+            "type": "boolean",
+            "description": "可选：为 true 时先执行一次只读采集再写入基线，默认 true。"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  ],
+  "releaseNotes": "0.1.0：首次发布合符 Tally。支持由单台巡查主机定时零 Token 探活同账号电脑与已选 SSH 主机，按基线核对跨机订阅账号、供应商组与智能路由配置漂移，并在出现新异常时按需新建排查或同步任务。"
+}

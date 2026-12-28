@@ -1,0 +1,40 @@
+{
+  "name": "Tally",
+  "description": "Zero-token scheduled host liveness probing across same-account computers and SSH hosts plus baseline configuration reconciliation for subscriptions, provider groups, and smart routes, opening a triage or sync task only on new issues.",
+  "whenToUse": "Check multi-machine and SSH host liveness status, inspect cross-device subscription or routing config drift, accept a new baseline, or dispatch a triage or config sync task.",
+  "panel": {
+    "title": "Tally"
+  },
+  "tools": {
+    "tally_status": {
+      "description": "Read Tally's fleet status: patrol host, last and next probe times, online/offline host matrix, SSH probe results, current configuration drift items, and baseline timestamp. Read-only; does not probe or modify configuration."
+    },
+    "tally_check": {
+      "description": "Run one immediate zero-token host liveness probe and configuration reconciliation round across same-account computers, selected SSH hosts, cross-device subscriptions, provider groups, and local custom routes without creating tasks or mutating configuration.",
+      "parameters": {
+        "/properties/includeSsh": {
+          "description": "Optional: whether to probe selected SSH hosts in this check; defaults to plugin settings."
+        }
+      }
+    },
+    "tally_reconcile": {
+      "description": "Only on an explicit user request, preview or dispatch a triage or reconciliation task for current host-offline or config-drift findings using the selected model. Pass dryRun: true to preview without creating a task.",
+      "parameters": {
+        "/properties/dryRun": {
+          "description": "Optional: when true, preview the findings and task prompt without creating a task."
+        },
+        "/properties/scope": {
+          "description": "Optional filter for findings to include: all, hosts (offline/unreachable hosts only), or config (configuration drift only). Defaults to all."
+        }
+      }
+    },
+    "tally_baseline": {
+      "description": "Only when the user explicitly confirms the current multi-machine host and configuration state as expected, accept it as the new baseline and clear acknowledged drift.",
+      "parameters": {
+        "/properties/refresh": {
+          "description": "Optional: when true, run a fresh read-only collection before recording the baseline. Defaults to true."
+        }
+      }
+    }
+  }
+}
