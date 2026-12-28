@@ -1,0 +1,12 @@
+{
+  "name": "cindy-tally-plugin",
+  "private": true,
+  "description": "Tally: multi-machine configuration reconciliation and host liveness probing for Cindy",
+  "engines": {
+    "node": ">=22.15.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "package": "node scripts/package.mjs"
+  }
+}

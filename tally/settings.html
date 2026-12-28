@@ -1,0 +1,76 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="section" id="host">
+      <h3 data-t="hostTitle"></h3>
+      <div class="hint" data-t="hostHint"></div>
+      <div id="hostBody" class="row"></div>
+    </div>
+    <div class="section">
+      <h3 data-t="intervalTitle"></h3>
+      <div class="row"><input type="number" id="interval" min="5" max="1440" step="1"><span class="hint" data-t="intervalUnit"></span></div>
+    </div>
+    <div class="section">
+      <h3 data-t="devicesTitle"></h3>
+      <label class="row"><input type="radio" name="deviceScope" value="all"><span data-t="scopeAll"></span></label>
+      <label class="row"><input type="radio" name="deviceScope" value="selected"><span data-t="scopeSelected"></span></label>
+      <div id="devicePicker" hidden>
+        <div class="row"><button id="refreshInv" data-t="refresh"></button><span class="status" id="invStatus"></span></div>
+        <div class="devices" id="devices"></div>
+      </div>
+    </div>
+    <div class="section">
+      <h3 data-t="sshTitle"></h3>
+      <div class="hint" data-t="sshHint"></div>
+      <label class="row"><input type="checkbox" id="sshActiveProbe"><span data-t="sshActiveProbe"></span></label>
+      <div class="row"><button id="refreshSsh" data-t="refresh"></button><span class="status" id="sshStatus"></span></div>
+      <div class="devices" id="sshHosts"></div>
+    </div>
+    <div class="section">
+      <h3 data-t="checksTitle"></h3>
+      <label class="row"><input type="checkbox" id="checkSubs"><span data-t="checkSubs"></span></label>
+      <label class="row"><input type="checkbox" id="checkGroups"><span data-t="checkGroups"></span></label>
+      <label class="row"><input type="checkbox" id="checkRoutes"><span data-t="checkRoutes"></span></label>
+      <label class="row"><input type="checkbox" id="compareBaseline"><span data-t="compareBaseline"></span></label>
+      <div class="row">
+        <span class="hint" data-t="baselineHostLabel"></span>
+        <select id="baselineDevice"></select>
+      </div>
+      <div class="section">
+        <span class="hint" data-t="providersLabel"></span>
+        <input type="text" id="providerIds" placeholder="openai, anthropic">
+      </div>
+    </div>
+    <div class="section">
+      <h3 data-t="modelTitle"></h3>
+      <div class="model" id="model"></div>
+      <div class="row"><button id="pick" data-t="modelPick"></button><button id="clear" data-t="modelClear"></button></div>
+      <div class="hint" data-t="modelHint"></div>
+      <div class="hint" data-t="permHint"></div>
+    </div>
+    <div class="section">
+      <h3 data-t="fixTitle"></h3>
+      <label class="row"><input type="checkbox" id="autoFix"><span data-t="fixLabel"></span></label>
+      <div class="hint" data-t="fixHint"></div>
+    </div>
+    <div class="section">
+      <h3 data-t="notifyTitle"></h3>
+      <textarea id="notify" maxlength="1000"></textarea>
+      <div class="hint" data-t="notifyHint"></div>
+      <div class="card" id="notifySuggest" hidden>
+        <strong data-t="suggestTitle"></strong>
+        <div class="hint" data-t="suggestBody"></div>
+        <div class="row"><a id="installBark" class="suggest-link" hidden data-t="suggestInstall"></a><button id="useBark" data-t="suggestUse"></button></div>
+      </div>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+  <script src="/ui.js"></script>
+  <script src="/settings.js"></script>
+</body>
+</html>
